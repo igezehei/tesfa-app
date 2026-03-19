@@ -1,0 +1,64 @@
+type Agent {
+    id: ID!
+    name: String!
+    description: String
+    avatarUrl: String
+    context: String
+    capabilities: [String!]
+}
+
+type Query {
+    queryLLM(prompt: String!, provider: String!, options: JSON): String
+    agents: [Agent!]!
+}
+
+scalar JSON
+
+type CallRecord {
+    id: ID
+    timestamp: Long
+    provider: String
+    promptHash: String
+    options: JSON
+    responseSnippet: String
+    durationMs: Long
+    status: String
+    error: String
+}
+
+extend type Query {
+    recentCalls(limit: Int = 50): [CallRecord!]!
+}
+
+"""
+AI enrichment types for listing previews. Provides suggested title/description, a quality score,
+category suggestions, generated image alt texts, aspect suggestions and moderation flags.
+These are produced by the server-side AI pipeline and are safe to present in the UI.
+"""
+type AIEnrichment {
+    titleSuggestion: String
+    descriptionSuggestion: String
+    qualityScore: Float
+    categorySuggestion: String
+    aspectSuggestions: [String!]
+    imageAltTexts: [String!]
+    moderationFlags: [String!]
+    generatedAt: Long
+    model: String
+}
+
+type EnrichmentEntry {
+    requestedId: ID
+    listingPreviewId: ID
+    enrichment: AIEnrichment
+}
+
+type EnrichmentReport {
+    taskId: ID!
+    entries: [EnrichmentEntry!]!
+}
+
+extend type Query {
+    "Request AI enrichments for a listing previews creation task (non-destructive)."
+    enrichListingPreviews(taskId: ID!): EnrichmentReport
+}
