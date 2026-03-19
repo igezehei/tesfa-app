@@ -1,6 +1,7 @@
 import { ApolloClient, InMemoryCache, ApolloProvider, gql, useLazyQuery } from '@apollo/client';
 import React, { useState, useEffect } from 'react';
 import { Select, MenuItem, InputLabel, FormControl, Box, Typography, Button, TextField, CircularProgress } from '@mui/material';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import CallLogsPanel from './CallLogsPanel';
 import ContactFooter from './ContactFooter';
 import ALMPanel from './ALMPanel';
@@ -119,6 +120,7 @@ function App() {
   <CallLogsPanel />
   <ALMPanel />
   <ContactFooter />
+  <SpeedInsights />
       </div>
     </ApolloProvider>
   );
